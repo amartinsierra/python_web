@@ -2,7 +2,8 @@ from pydantic import BaseModel
 
 
 class Alumno:
-    def __init__(self,nombre,curso,email,nota):
+    def __init__(self,idAlumno,nombre,curso,email,nota):
+        self.idAlumno=idAlumno
         self.nombre=nombre
         self.curso=curso
         self.email=email
@@ -12,3 +13,8 @@ class Estudiante(BaseModel):
     curso:str
     email:str
     calificacion:float
+    
+class Info_Curso:
+    def __init__(self,curso,media):
+        self.curso=curso
+        self.media=media

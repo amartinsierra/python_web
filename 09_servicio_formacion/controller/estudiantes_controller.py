@@ -1,7 +1,7 @@
 from typing import List
 from fastapi import APIRouter, HTTPException,Response
 from service.formacion_service import Formacion_Service
-from model.estudiantes_model import Estudiante
+from model.estudiantes_model import Estudiante,Info_Curso
 router=APIRouter()
 estudiante_service=Formacion_Service()
 @router.get(path="/estudiantes/{min}/{max}",response_model=List[Estudiante])
@@ -13,3 +13,6 @@ def nuevo_estudiante(estudiante:Estudiante,response:Response):
         response.status_code=201
         return estudiante
     raise HTTPException(status_code=409,detail="Los datos del estudiante no son válidos")
+@router.get(path="/info")
+def informacion_cursos():
+    return estudiante_service.obtener_datos()

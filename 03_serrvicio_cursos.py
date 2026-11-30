@@ -4,7 +4,6 @@
 from typing import List
 from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel
-
 class Curso(BaseModel):
     codigo:int
     nombre:str
