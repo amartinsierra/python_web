@@ -2,7 +2,7 @@ import httpx as http
 import polars as pl
 from model.estudiantes_model import Estudiante,Alumno,Info_Curso
 class Formacion_Service:
-    url="http://localhost:8000/alumnos"
+    url="http://10.95.146.207:8001/alumnos"
     
     def alta_estudiante(self,estudiante:Estudiante):
         try:

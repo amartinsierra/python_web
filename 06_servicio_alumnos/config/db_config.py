@@ -1,9 +1,9 @@
 from mysql.connector import pooling
-
+import os
 dbconfig = {
     "user": "root",
-    "password": "root",
-    "host": "localhost",
+    "password": os.getenv("PASS_DB"),
+    "host": os.getenv("HOST_DB"),
     "port":3306,
     "database": "alumnoscursos"
 }
